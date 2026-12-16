@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>View Certificate | Kaveen Nethmina</title>
+
+    <link rel="stylesheet" href="../styles/style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="certificate-page">
+
+        <!-- Header -->
+        <header class="certificate-header">
+
+            <a href="../index.html#Education" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+                Back to Portfolio
+            </a>
+
+            <h1 id="certificate-title">Certificate</h1>
+
+            <p>Professional Certification</p>
+
+        </header>
+
+
+        <!-- Certificate Display -->
+        <main class="certificate-content">
+
+            <div class="certificate-toolbar">
+
+                <span>
+                    <i class="fas fa-file-pdf"></i>
+                    Certificate Preview
+                </span>
+
+                <a id="download-button"
+                   href="#"
+                   download
+                   class="download-button">
+
+                    <i class="fas fa-download"></i>
+                    Download Certificate
+
+                </a>
+
+            </div>
+
+
+            <div class="certificate-frame">
+
+                <iframe
+                    id="certificate-frame"
+                    src=""
+                    title="Certificate Preview">
+                </iframe>
+
+            </div>
+
+        </main>
+
+
+        <!-- Footer -->
+        <footer class="certificate-footer">
+            <p>© 2026 Kaveen Nethmina | Personal Portfolio</p>
+        </footer>
+
+    </div>
+
+
+    <script>
+
+        const certificates = {
+
+            "python-beginner": {
+                title: "Python Beginner",
+                file: "images/Python_for_Beginners.png"
+            },
+
+            "python-programming": {
+                title: "Python Programming",
+                file: "images/python program.png"
+            },
+
+            "ict-office-specialist": {
+                title: "ICT & Microsoft Office Specialist",
+                file: "images/it.png"
+            }
+
+        };
+
+
+        const params = new URLSearchParams(window.location.search);
+
+        const certificateID = params.get("cert");
+
+        const certificate = certificates[certificateID];
+
+
+        if (certificate) {
+
+            document.getElementById("certificate-title").textContent =
+                certificate.title;
+
+            document.getElementById("certificate-frame").src =
+                certificate.file;
+
+            document.getElementById("download-button").href =
+                certificate.file;
+
+            document.title = certificate.title + " | Kaveen Nethmina";
+
+        } else {
+
+            document.getElementById("certificate-title").textContent =
+                "Certificate Not Found";
+
+            document.getElementById("certificate-frame").src = "about:blank";
+
+        }
+
+    </script>
+
+</body>
+</html>
