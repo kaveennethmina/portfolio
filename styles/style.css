@@ -742,7 +742,7 @@ img {
 
 /* Experience Section */
 .experience-section {
-    padding: 100px 8%;
+    padding: 100px 0;
     background: #081b29;
     color: #ffffff;
 }
@@ -825,7 +825,7 @@ img {
 /* Mobile Responsive */
 @media (max-width: 768px) {
     .experience-section {
-        padding: 80px 5%;
+        padding: 80px 0;
     }
 
     .experience-card {
@@ -1403,6 +1403,9 @@ img {
         padding: 72px 0;
     }
 
+    .experience-section {
+        padding-inline: 0;
+    }
 
     .section-title,
     .experience-section h2 {
